@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TO-DO-APP</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="top-bar">
+        <div class="menu-icon" onclick="toggleMenu()">☰</div>
+        <div class="top-logo"></div>
+    </div>
+    <ul class="mobile-menu" id="mobileMenu">
+      <li class="active">📊 Dashboard</li>
+      <li>📝 My Tasks</li>
+      <li>📅 Today</li>
+      <li>✅ Completed</li>
+      <li>⚙️ Settings</li>
+    </ul>
+    <aside class="side-bar" id="side-bar">
+        <div class="logo"></div>
+        <div class="menu-bar">
+            <ul>
+                <li class="active">📊 Dashboard</li>
+                <li class="mytasks" onclick="toggleTasks()">📝 My Tasks</li>
+                <li>📅 Today</li>
+                <li>✅ Completed</li>
+                <li>⚙️ Settings</li>
+              </ul>
+        </div>
+      </aside>
+    <!-- Dashboard -->
+    <div class="greeting">
+
+      <div class="welcome-box">
+        <h5>Hey, How are you doing?</h5>
+        <h3>Check your daily task & schedule</h3>
+        <p>Have a good day</p>
+      </div>
+
+      <div class="greet-pic"></div>
+
+    </div>
+
+    <div class="calendar">
+      <h3 id="monthYear"></h3>
+      <div class="weekdays">
+        <span>Sun</span><span>Mon</span><span>Tue</span>
+        <span>Wed</span><span>Thu</span><span>Fri</span><span>Sat</span>
+      </div>
+      <div class="days" id="days"></div>
+    </div>
+    
+     <div class="today-tasks">
+      <div class="head"><h3>Your Tasks</h3></div>
+      <div class="task-list" id="todayTaskList">
+        <!-- JS will inject content here -->
+      </div>
+     </div>
+
+     <div class="add-task">
+      <div class="add-head">Add Task</div>
+      <input type="text" id="taskInput" placeholder="Add a new task..." />
+      <input type="date" id="taskDate" />
+      <button onclick="addTask()">+</button>
+     </div>
+
+     <div class="timer-box">
+      <h3>Focus Timer</h3>
+    
+      <div class="time-display" id="timeDisplay">25:00</div>
+    
+      <div class="timer-controls">
+        <button onclick="startTimer()">Start</button>
+        <button onclick="pauseTimer()">Pause</button>
+        <button onclick="resetTimer()">Reset</button>
+      </div>
+    </div>
+
+    <!-------My_tasks------>
+    <div class="m_tasks">
+      <div class="m_head">
+        <h3>Your Tasks</h3>
+      </div>
+      <div class="my-task-list" id="myTaskList">
+         <!-- tasks will appear here -->
+      </div>
+    </div>
+    
+    <script src="script.js"></script>
+    <script>
+        function toggleMenu() {
+          const menu = document.querySelector('.mobile-menu');
+          menu.classList.toggle('active');
+        }
+      </script>
+      <script>
+        function toggleTasks() {
+          const tasks = document.querySelector('.m_tasks');
+          tasks.classList.toggle('active');
+        }
+      </script>
+      </body>
+</html>
